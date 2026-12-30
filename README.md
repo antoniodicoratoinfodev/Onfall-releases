@@ -7,15 +7,14 @@ start from a genuinely blank generic foundation. It does not rely on material fr
 rulebooks outside the SRD. Multiplayer support is planned for the future.
 
 The SRD material is supplied through a separate bilingual content pack (Italian and English) for
-guided character creation, class progression, feats, actions, spells, equipment and creatures. Its
-attribution and licence notice are in [`NOTICE-SRD.md`](NOTICE-SRD.md). Onfall's engine, user
+guided character creation, class progression, feats, actions, spells, equipment and creatures. See the
+[SRD attribution and licence](#srd-attribution). Onfall's engine, user
 interface and bundled encounter examples are original, while desktop and Android share the same
 engine, data and screens.
 
-> **Source-available repository.** The application may be downloaded, compiled, installed, and used
-> to play games for personal, non-commercial purposes. The source may also be reviewed for technical
-> evaluation, but it may not be modified, forked, redistributed, or reused in other projects. See
-> [`LICENSE.md`](LICENSE.md).
+> **About this repository.** This page presents Onfall through documentation and screenshots.
+> The source code is private. This repository contains no installers or playable builds.
+> See [License](#license) for terms of use.
 
 ## Contents
 
@@ -67,11 +66,9 @@ sections. Classes and progression are executable catalog data rather than labels
 available to compatible character creation and contributes its linked progression, grants,
 resources and modifiers. The primary guided sheet remains deliberately D&D-shaped, while classless
 or radically different games use the generated sections and the general non-combat `GameSession`.
-Portable published homebrew revisions can be imported or exported from Rules. The detailed
-capability contract is in [`docs/piano-regole-modulari.md`](docs/piano-regole-modulari.md). Rules
-open in a guided intent-based editor, with natural-language calculations, advanced visual blocks,
-and a permanent engine-data escape hatch. Its current UX and lossless authoring contract are in
-[`docs/progetto-costruttore-regole-guidato.md`](docs/progetto-costruttore-regole-guidato.md).
+Portable published homebrew revisions can be imported or exported from Rules. The
+[guided editor](sample/rules-homebrew-editor.png) supports natural-language calculations,
+advanced visual blocks and direct editing of the underlying rule data.
 
 Desktop and Android use the same rules repository, compiler, session binding, sheet projector and
 view model. Desktop uses at most a catalog/creation panel beside the active workspace. Compact and
@@ -499,7 +496,8 @@ image-licensing dependency.
 
 The map archive is the one exception: it ships with four battle maps, installed on first run so the
 table is usable straight away. They are third-party artwork and their redistribution licence is
-**not yet cleared**. See [NOTICE-MAPS.md](NOTICE-MAPS.md) before publishing a build. Everything
+**not yet cleared**. The archive lists Anubis Tomb, Abandoned Well and Cathedral of Avacyn
+Basement by DnDavid, along with VolcanoTempleHD. The map files are not included here. Everything
 else in the local libraries is only ever what the player chose. Maps also have a folder of their
 own, shown in the archive, so an existing collection can be dropped in instead of uploaded one by
 one.
@@ -529,7 +527,7 @@ The Italian and English SRD 5.2.1 pack is a separate module, so the engine and t
 never mix. It carries 12 classes with their SRD subclasses, 408 class and subclass feature records
 (including 10 metamagics and 28 eldritch invocations), 4 complete backgrounds, 33
 starting-equipment packages, 17 feats, 339 spells, 38 weapons and 64 complete Beast stat blocks
-eligible for Wild Shape. It is distributed under CC BY 4.0; see [`NOTICE-SRD.md`](NOTICE-SRD.md).
+eligible for Wild Shape. The pack is licensed under [CC BY 4.0](#srd-attribution).
 
 The two editions are two sets of texts over **one set of identifiers**: the English pack adopts the
 Italian ids rather than minting its own, and a generated crosswalk maps the names between them.
@@ -682,8 +680,8 @@ compiled rules snapshot, while editorial content stays in separate packages.
 Every engine module, the content pack and the presentation state carry their own unit tests, under
 `engine/*/src/test`, `content/srd-5.2.1-it/src/test` and `shared-ui/src/desktopTest`.
 
-The shared visual type roles and their accessibility guardrails are documented in
-[`docs/sistema-tipografico.md`](docs/sistema-tipografico.md).
+The interface uses Source Serif 4 for adventure, character and ability names, Source Sans 3 for
+rules, forms and combat values, and Cinzel for short section headings. All three work offline.
 
 The local disk is the source of truth: sheets, ability catalog, sessions, images and preferences are
 written under `~/.onfall`, atomically and with backups.
@@ -721,7 +719,8 @@ These numbers say nothing about file compatibility: saves, catalogs and boards e
 
 ## Run
 
-Building from source requires a JDK 17 installation. Android builds also require the Android SDK.
+These commands require access to the private source repository and a JDK 17 installation.
+Android builds also require the Android SDK.
 
 ### Desktop
 
@@ -791,7 +790,16 @@ reached by `check`, not by `test`.
 
 ## License
 
-**All rights reserved.** The application may be downloaded, compiled, installed, and used to play
-games for personal, non-commercial purposes. Modification, redistribution, forks, and reuse in other
-projects are not permitted. The Italian and English SRD content pack remains separately available
-under CC BY 4.0. The full terms are in [`LICENSE.md`](LICENSE.md).
+Copyright © 2026 Antonio Dicorato. **All rights reserved.** The application may be downloaded,
+compiled, installed, and used to play games for personal, non-commercial purposes. Modification,
+redistribution, forks, and reuse in other projects are not permitted. The Italian and English
+SRD content pack is licensed separately under [CC BY 4.0](#srd-attribution).
+
+### SRD attribution
+
+This work includes material from the [System Reference Document 5.2.1](https://www.dndbeyond.com/srd)
+("SRD 5.2.1") by Wizards of the Coast LLC. The SRD 5.2.1 is licensed under the
+[Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+The Italian and English texts were converted into structured data for search, guided character
+creation and progression. Changes cover spacing, line breaks, stable identifiers and metadata.
